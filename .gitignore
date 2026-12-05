@@ -1,0 +1,25 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Build output
+.next
+out
+
+# Local DB data
+.pglite-data
+
+# Env
+.env
+.env.local
+.env*.local
+
+# Misc
+.DS_Store
+*.log
+.vercel
+
+graphflow-out
+.graphflow-cache
+tsconfig.tsbuildinfo
+docs/Self_Host_Guide_AR.pdf

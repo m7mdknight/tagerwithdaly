@@ -1,0 +1,11 @@
+{
+  "name": "tagerwithdaly",
+  "compatibility_date": "2026-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "r2_buckets": [
+    {
+      "binding": "IMAGES_BUCKET",
+      "bucket_name": "matager-images"
+    }
+  ]
+}

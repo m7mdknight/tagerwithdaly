@@ -1,0 +1,290 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>دليل الاستضافة — TagerWithDaly</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Cairo", "Tahoma", "Segoe UI", Arial, sans-serif;
+    background: #f7f9fc;
+    color: #1f2937;
+    line-height: 1.7;
+    margin: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0ea5e9, #6366f1);
+    color: #fff;
+    padding: 28px 24px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 26px; }
+  .hero p { margin: 0; opacity: 0.95; font-size: 14px; }
+  .badge-free {
+    display: inline-block;
+    background: #10b981;
+    color: #fff;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    margin-inline-start: 8px;
+  }
+  .badge-best {
+    display: inline-block;
+    background: #f59e0b;
+    color: #fff;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    margin-inline-start: 6px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .card h2 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: #111827;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .step {
+    display: flex;
+    gap: 12px;
+    margin: 10px 0;
+    align-items: flex-start;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: #6366f1;
+    color: #fff;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .step-body { flex: 1; }
+  .step-body strong { color: #111827; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  th, td { border: 1px solid #e5e7eb; padding: 8px 10px; font-size: 13px; }
+  th { background: #f1f5f9; font-weight: 700; }
+  .compare th:first-child { background: #eef2ff; }
+  .master th { background: #1e293b; color: #fff; }
+  .master td.layer { background: #eef2ff; font-weight: 700; }
+  .master td.best { background: #dcfce7; font-weight: 700; color: #166534; }
+  .master td.alt { background: #f1f5f9; color: #475569; }
+  .checklist li { margin: 6px 0; list-style: none; }
+  .checklist li::before { content: "☐  "; color: #6366f1; font-weight: 700; }
+  .note {
+    background: #fef9c3;
+    border-inline-start: 4px solid #eab308;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin: 10px 0;
+  }
+  .tip {
+    background: #ecfdf5;
+    border-inline-start: 4px solid #10b981;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    margin: 10px 0;
+  }
+  .codebox {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 12px;
+    direction: ltr;
+    text-align: left;
+    margin: 8px 0;
+    word-break: break-all;
+  }
+  .footer { text-align: center; color: #6b7280; font-size: 12px; margin-top: 24px; }
+  @media print {
+    body { background: #fff; }
+    .card { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>دليل الاستضافة — TagerWithDaly</h1>
+  <p>أطلق متجرك (صفحة واحدة) بـ 100% أدوات مجانية — بدون مطور، بدون تكاليف — Cloudflare Pages + Workers + Neon + R2 + Mini-ManyChat Pro</p>
+</div>
+
+<div class="card">
+  <h2>📌 مقدمة <span class="badge-free">FREE 100%</span></h2>
+  <p>هذا الدليل يشرح خطوة بخطوة كيف تطلق متجرك (صفحة هبوط إعلانية) باستخدام أدوات مجانية بالكامل. كل خدمة مستخدمة هنا تمتلك خطة مجانية (Free Tier) كافية للانطلاق.</p>
+</div>
+
+<div class="card">
+  <h2>📊 جدول المقارنة الرئيسي: أفضل Stack مجاني 100% vs البدائل المجانية <span class="badge-best">MASTER</span></h2>
+  <table class="master">
+    <thead>
+      <tr><th>الطبقة</th><th>✅ الأفضل (Best)</th><th>البدائل المجانية (Free Alternatives)</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="layer">Frontend — الاستضافة (Cloudflare Edition v3)</td>
+        <td class="best">Cloudflare Pages (Unlimited Bandwidth Free!)</td>
+        <td class="alt">Netlify / Render</td>
+      </tr>
+      <tr>
+        <td class="layer">Backend API</td>
+        <td class="best">Cloudflare Workers</td>
+        <td class="alt">Netlify Functions · Render</td>
+      </tr>
+      <tr>
+        <td class="layer">Database — قاعدة البيانات</td>
+        <td class="best">Neon PostgreSQL (Free 0.5GB Serverless)</td>
+        <td class="alt">Supabase (500MB) · Turso</td>
+      </tr>
+      <tr>
+        <td class="layer">Images — الصور</td>
+        <td class="best">Cloudflare R2 (10GB Free + 0 Egress Fees!)</td>
+        <td class="alt">Cloudinary (25GB/شهر) · ImgBB</td>
+      </tr>
+      <tr>
+        <td class="layer">Authentication — المصادقة</td>
+        <td class="best">Independent Web Crypto Auth (100% Free) OR Supabase Auth</td>
+        <td class="alt">Clerk</td>
+      </tr>
+      <tr>
+        <td class="layer">Chat Automation — أتمتة الشات</td>
+        <td class="best">Built-in Mini-ManyChat Pro (In-Chat Checkout, Keyword Auto-Replies, Lead-to-Coupon, 0 cost, unlimited!) + ManyChat Webhook</td>
+        <td class="alt">ManyChat Free (حتى 1,000 جهة اتصال) · Make.com / n8n</td>
+      </tr>
+      <tr>
+        <td class="layer">Ads Tracking — تتبع الإعلانات</td>
+        <td class="best">Built-in Meta &amp; TikTok CAPI (100% مجاني)</td>
+        <td class="alt">Stape.io (10k req/شهر) · Google Tag Manager</td>
+      </tr>
+      <tr>
+        <td class="layer">Domain &amp; DNS — الدومين و DNS</td>
+        <td class="best">Cloudflare DNS (SSL مجاني + DDoS) + نطاق Cloudflare Pages الفرعي (*.pages.dev) مجاني</td>
+        <td class="alt">Porkbun / Namecheap (دومين مخصص)</td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="tip">💡 التوصية: استخدم عمود "الأفضل" للانطلاق (0$)، ثم انتقل إلى البدائل حسب الحاجة (مثلاً Cloudflare R2 لتجنب egress).</div>
+</div>
+
+<div class="card">
+  <h2>🤖 دليل ربط ManyChat وأتمتة الرسائل مجاناً <span class="badge-free">FREE</span></h2>
+
+  <h3>أ) استخدام Mini-ManyChat المدمج (0$، غير محدود)</h3>
+  <div class="step"><div class="step-num">1</div><div class="step-body">في لوحة التحكم <code>/dashboard</code> → Tab 5 <strong>('أتمتة ManyChat والشات')</strong>، فعّل <strong>Mini-ManyChat</strong>.</div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-body">خصّص رسائل الترحيب / الردود / الأزرار (100% مجاني، بدون حدود جهات اتصال).</div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-body">الودجت يظهر تلقائياً على صفحة المتجر (صفحة واحدة) — لا Nota API خارجية.</div></div>
+
+  <h3>ب) ربط ManyChat Comment-to-DM عبر روابط ذكية (Smart Pre-fill Links)</h3>
+  <div class="step"><div class="step-num">1</div><div class="step-body">في ManyChat، أنشئ Flow "Comment-to-DM" (الرد على تعليق → رسالة خاصة).</div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-body">استخدم رابط Matager مع متغيرات ManyChat لتعبئة بيانات العميل تلقائياً:</div></div>
+  <div class="codebox">https://yourstore.pages.dev/?name={{first_name}}&amp;phone={{phone}}&amp;utm_source=manychat</div>
+  <div class="step"><div class="step-num">3</div><div class="step-body">Matager يقرأ <code>name</code> و <code>phone</code> من URL ويملأ نموذج الطلب تلقائياً → تحويل أعلى (conversion ↑).</div></div>
+  <div class="step"><div class="step-num">4</div><div class="step-body">utm_source=manychat يُسجَّل في التحليلات لتتبع أداء الإعلان/المنشور.</div></div>
+
+  <h3>ج) لصق Webhook URL (ManyChat / Make.com / n8n) واختباره بنقرة واحدة</h3>
+  <div class="step"><div class="step-num">1</div><div class="step-body">في ManyChat/Make.com/n8n، أنشئ Webhook Trigger وانسخ <strong>Webhook URL</strong>.</div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-body">لوحة التحكم <code>/dashboard</code> → Tab 5 <strong>('أتمتة ManyChat والشات')</strong> → الصق URL في حقل <strong>Webhook URL</strong>.</div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-body">اضغط <strong>"Test in 1 click"</strong> — سيُرسل طلب تجريبي (test payload) وسترى النتيجة (نجاح/فشل) فوراً.</div></div>
+  <div class="step"><div class="step-num">4</div><div class="step-body">عند نجاح الطلب (Purchase)، يُرسل Matager بيانات الطلب إلى Webhook (اسم، هاتف، منتج، مبلغ) لتشغيل أتمتة ManyChat/Make/n8n.</div></div>
+  <div class="note">⚠️ تأكد من أن Webhook URL يبدأ بـ https:// ويقبل POST JSON. Make.com/n8n: استخدم "Custom Webhook" trigger.</div>
+</div>
+
+<div class="card">
+  <h2>1. GitHub — حساب مجاني + Fork / Use Template <span class="badge-free">FREE</span></h2>
+  <div class="step"><div class="step-num">1</div><div class="step-body"><strong>أنشئ حساباً</strong> على github.com (مجاني).</div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-body"><strong>Fork</strong> مستودع Matager One-Page OSS أو استخدم "Use this template".</div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-body">احتفظ بنسخة من المستودع في حسابك — هذا هو "كود" متجرك.</div></div>
+</div>
+
+<div class="card">
+  <h2>2. Cloudflare Pages + Workers — استضافة مجانية بباندويدث لا محدود + SSL <span class="badge-free">FREE</span></h2>
+  <div class="step"><div class="step-num">1</div><div class="step-body">اذهب إلى Cloudflare Pages.com/new/clone وانسخ مستودعك.</div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-body">Cloudflare Pages ينشر تلقائياً ويمنح <strong>SSL مجاني</strong> (HTTPS) لدومين Cloudflare Pages.app.</div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-body"><strong>بدائل:</strong> Netlify و Render (كلاهما يمتلكان خططاً مجانية).</div></div>
+</div>
+
+<div class="card">
+  <h2>3. Neon.tech — PostgreSQL مجاني 0.5GB (تكامل Cloudflare Pages بنقرة واحدة) <span class="badge-free">FREE</span></h2>
+  <div class="step"><div class="step-num">1</div><div class="step-body">أنشئ حساباً على neon.tech (مجاني).</div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-body">أنشئ قاعدة بيانات PostgreSQL (0.5GB مجاناً) وانسخ <code>DATABASE_URL</code>.</div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-body"><strong>تكامل Cloudflare Pages:</strong> من لوحة Cloudflare Pages → Storage → Neon (1 click) يضيف DATABASE_URL تلقائياً.</div></div>
+  <div class="step"><div class="step-num">4</div><div class="step-body"><strong>بديل:</strong> Supabase Free (500MB).</div></div>
+</div>
+
+<div class="card">
+  <h2>4. Cloudinary &amp; ImgBB — استضافة صور المنتجات + CDN rápido للإعلانات <span class="badge-free">FREE</span></h2>
+  <div class="step"><div class="step-num">1</div><div class="step-body">أنشئ حساباً على cloudinary.com (خطة مجانية: 25GB bandwidth/شهر).</div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-body">أو imgbb.com (مجاني) لرفع صور المنتجات.</div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-body">استخدم روابط الصور في لوحة التحكم <code>/dashboard</code>.</div></div>
+</div>
+
+<div class="card">
+  <h2>5. Cloudflare — DNS &amp; SSL مجاني لدومينات مخصصة (Namecheap/Porkbun) <span class="badge-free">FREE</span></h2>
+  <div class="step"><div class="step-num">1</div><div class="step-body">اشترِ دوميناً رخيصاً من Namecheap أو Porkbun.</div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-body">أضف الدومين إلى Cloudflare (مجاني) — يوفر DNS + SSL.</div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-body">وجّه DNS إلى Cloudflare Pages (CNAME) لتفعيل الدومين المخصص.</div></div>
+</div>
+
+<div class="card">
+  <h2>6. Telegram @BotFather — إشعارات فورية على كل طلب nuevo (مجاني) <span class="badge-free">FREE</span></h2>
+  <div class="step"><div class="step-num">1</div><div class="step-body">في Telegram، ابحث عن <strong>@BotFather</strong> وأرسل <code>/newbot</code>.</div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-body">احصل على <strong>Bot Token</strong> وأضفه في <code>/dashboard</code>.</div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-body">احصل على <strong>Chat ID</strong> (عبر @userinfobot) وأدخله في الإعدادات.</div></div>
+  <div class="step"><div class="step-num">4</div><div class="step-body"><strong>WhatsApp:</strong> تأكيد مباشر للعميل عبر رابط wa.me (مجاني، بدون API).</div></div>
+</div>
+
+<div class="card">
+  <h2>7. Meta Events Manager &amp; TikTok Ads Manager — Pixel + CAPI <span class="badge-free">FREE</span></h2>
+  <h3>Meta (Facebook)</h3>
+  <div class="step"><div class="step-num">1</div><div class="step-body">افتح <strong>Meta Events Manager</strong> → أنشئ Pixel → انسخ <strong>Pixel ID</strong>.</div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-body">Settings → Conversions API → Generate <strong>Access Token</strong>.</div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-body">Test Events → انسخ <strong>Test Event Code</strong>.</div></div>
+  <div class="step"><div class="step-num">4</div><div class="step-body">الصق القيم الثلاث في <code>/dashboard</code> → اضغط <strong>Test Connection Now</strong>.</div></div>
+  <h3>TikTok</h3>
+  <div class="step"><div class="step-num">1</div><div class="step-body">TikTok Ads Manager → Assets → Events → Web → أنشئ Pixel.</div></div>
+  <div class="step"><div class="step-num">2</div><div class="step-body">انسخ <strong>Pixel ID</strong> و <strong>Access Token</strong> (Events API).</div></div>
+  <div class="step"><div class="step-num">3</div><div class="step-body">الصق في <code>/dashboard</code> → Test Connection Now.</div></div>
+</div>
+
+<div class="card">
+  <h2>✅ قائمة التحقق قبل launching الإعلانات (6 نقاط)</h2>
+  <ul class="checklist">
+    <li>تم نشر المتجر على Cloudflare Pages (HTTPS يعمل).</li>
+    <li>قاعدة البيانات متصلة (DATABASE_URL صحيح).</li>
+    <li>كل صور المنتجات مرفوعة (Cloudinary/ImgBB) وتظهر بسرعة.</li>
+    <li>Pixel ID + Access Token + Test Event Code مدخلة في /dashboard.</li>
+    <li>تم الضغط على "Test Connection Now" ونجح (事件 ظهر في Events Manager).</li>
+    <li>Telegram Bot Token &amp; Chat ID مدخلة (إشعار تجريبي وصل).</li>
+  </ul>
+  <div class="note">💡 نصيحة: شغّل إعلاناً تجريبياً صغيراً (5-10$) وتحقق من ظهور الأحداث (PageView, Purchase) في Meta Events Manager / TikTok قبل масштабирование.</div>
+</div>
+
+<div class="footer">
+  Built by Mo Daly — iconicma.com
+</div>
+
+</body>
+</html>
