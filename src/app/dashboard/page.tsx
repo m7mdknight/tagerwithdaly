@@ -25,6 +25,14 @@ export default function DashboardPage() {
   const [newAff, setNewAff] = useState<any>({ name: '', phone: '', code: '', pin: '', commissionType: 'percent', commissionValue: 10, payoutMethod: 'cash', payoutDetails: '' });
   const [saving, setSaving] = useState<boolean>(false);
   const [wizardOpen, setWizardOpen] = useState(false);
+  const [branches, setBranches] = useState<any[]>([]);
+  const [categories, setCategories] = useState<any[]>([]);
+  const [catalog, setCatalog] = useState<any[]>([]);
+  const [landingPages, setLandingPages] = useState<any[]>([]);
+  const [newBranch, setNewBranch] = useState<any>({ name: '', slug: '', governorate: '', address: '', phone: '', workingHours: '', pickupEnabled: true });
+  const [newCategory, setNewCategory] = useState<any>({ name: '', slug: '', imageUrl: '' });
+  const [newProduct, setNewProduct] = useState<any>({ title: '', slug: '', categoryId: '', price: 0, compareAtPrice: 0, imageUrl: '', featured: false });
+  const [newLanding, setNewLanding] = useState<any>({ title: '', slug: '', productId: '', templateId: '', heroHeadline: '', customPixelId: '', orderBumpPrice: 0 });
   const [simpleMode, setSimpleMode] = useState(true);
   const [testRes, setTestRes] = useState<any>(null);
 
@@ -37,6 +45,10 @@ export default function DashboardPage() {
     const inv = await fetch('/api/dashboard/inventory').then(x => x.json()); setItems(inv.items || []); setMovements(inv.movements || []);
     const acc = await fetch('/api/dashboard/accounting').then(x => x.json()); setAccounting(acc); setExpenses(acc.expenses || []);
     const af = await fetch('/api/dashboard/affiliates').then(x => x.json()); setAffiliates(af.affiliates || []);
+    try { const b = await fetch('/api/dashboard/branches').then(x => x.json()); setBranches(b.branches || b || []); } catch {}
+    try { const c = await fetch('/api/dashboard/categories').then(x => x.json()); setCategories(c.categories || c || []); } catch {}
+    try { const cat = await fetch('/api/dashboard/catalog').then(x => x.json()); setCatalog(cat.catalog || cat.products || cat || []); } catch {}
+    try { const lp = await fetch('/api/dashboard/landing-pages').then(x => x.json()); setLandingPages(lp.landingPages || lp || []); } catch {}
   }
   useEffect(() => { loadAll(); }, []);
 
@@ -108,6 +120,9 @@ export default function DashboardPage() {
     { id: 'affiliates', label: 'المسوّقون' },
     { id: 'pixels', label: 'البيكسلات' },
     { id: 'store', label: 'المتجر وManyChat' },
+    { id: 'branches', label: 'الفروع' },
+    { id: 'catalog', label: 'الأقسام والكتالوج' },
+    { id: 'landing', label: 'صفحات الهبوط' },
   ];
   const sections = simpleMode ? allSections.filter(s => ['orders','builder','product','store'].includes(s.id)) : allSections;
 
@@ -129,6 +144,11 @@ export default function DashboardPage() {
         <button onClick={() => { fetch('/api/auth/logout', { method: 'POST' }); window.location.href = '/dashboard/login'; }} className="mt-6 w-full bg-red-500 text-white px-3 py-2 rounded">خروج</button>
       </aside>
       <main className="flex-1 p-6 space-y-6">
+        <div className="bg-white rounded shadow p-3 flex gap-2 items-center">
+          <span className="font-bold">وضع المتجر:</span>
+          <button onClick={async () => { const sm = 'full'; setSettings((s:any)=>({...s,storeMode:sm})); await fetch('/api/dashboard/settings',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...settings,storeMode:sm})}); }} className={`px-3 py-1 rounded ${settings.storeMode==='full'?'bg-blue-600 text-white':'bg-gray-100'}`}>وضع المتجر الكامل (فروع + أقسام)</button>
+          <button onClick={async () => { const sm = 'single'; setSettings((s:any)=>({...s,storeMode:sm})); await fetch('/api/dashboard/settings',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({...settings,storeMode:sm})}); }} className={`px-3 py-1 rounded ${settings.storeMode==='single'?'bg-blue-600 text-white':'bg-gray-100'}`}>وضع الصفحة الواحدة</button>
+        </div>
         <div className="md:hidden flex gap-2 overflow-x-auto mb-4">
           {sections.map(s => <button key={s.id} onClick={() => setTab(s.id)} className={`px-3 py-1 rounded whitespace-nowrap ${tab === s.id ? 'bg-blue-600 text-white' : 'bg-white'}`}>{s.label}</button>)}
         </div>
@@ -319,6 +339,102 @@ export default function DashboardPage() {
           </div>
         )}
 
+        {tab === 'branches' && (
+          <div className="bg-white rounded shadow p-4 space-y-3">
+            <h2 className="font-bold">الفروع</h2>
+            <form className="flex gap-2 flex-wrap" onSubmit={async (e)=>{e.preventDefault(); await fetch('/api/dashboard/branches',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(newBranch)}); loadAll();}}>
+              <input className="border p-2 rounded" placeholder="الاسم" value={newBranch.name} onChange={(e:any)=>setNewBranch({...newBranch,name:e.target.value})} />
+              <input className="border p-2 rounded" placeholder="slug" value={newBranch.slug} onChange={(e:any)=>setNewBranch({...newBranch,slug:e.target.value})} />
+              <input className="border p-2 rounded" placeholder="المحافظة" value={newBranch.governorate} onChange={(e:any)=>setNewBranch({...newBranch,governorate:e.target.value})} />
+              <input className="border p-2 rounded" placeholder="العنوان" value={newBranch.address} onChange={(e:any)=>setNewBranch({...newBranch,address:e.target.value})} />
+              <input className="border p-2 rounded" placeholder="الهاتف" value={newBranch.phone} onChange={(e:any)=>setNewBranch({...newBranch,phone:e.target.value})} />
+              <input className="border p-2 rounded" placeholder="ساعات العمل" value={newBranch.workingHours} onChange={(e:any)=>setNewBranch({...newBranch,workingHours:e.target.value})} />
+              <label className="flex items-center gap-2"><input type="checkbox" checked={!!newBranch.pickupEnabled} onChange={(e:any)=>setNewBranch({...newBranch,pickupEnabled:e.target.checked})} />استلام</label>
+              <button className="bg-blue-600 text-white px-3 py-2 rounded">إضافة</button>
+            </form>
+            <table className="w-full text-sm">
+              <thead><tr><th>الاسم</th><th>slug</th><th>المحافظة</th><th>حذف</th></tr></thead>
+              <tbody>{branches.map((b:any)=>(
+                <tr key={b.id} className="border-t">
+                  <td>{b.name}</td><td>{b.slug}</td><td>{b.governorate}</td>
+                  <td><button onClick={async ()=>{await fetch(`/api/dashboard/branches?id=${b.id}`,{method:'DELETE'});loadAll();}} className="text-red-600">حذف</button></td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+        )}
+
+        {tab === 'catalog' && (
+          <div className="space-y-4">
+            <div className="bg-white rounded shadow p-4 space-y-3">
+              <h2 className="font-bold">الأقسام</h2>
+              <form className="flex gap-2 flex-wrap" onSubmit={async (e)=>{e.preventDefault(); await fetch('/api/dashboard/categories',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(newCategory)}); loadAll();}}>
+                <input className="border p-2 rounded" placeholder="الاسم" value={newCategory.name} onChange={(e:any)=>setNewCategory({...newCategory,name:e.target.value})} />
+                <input className="border p-2 rounded" placeholder="slug" value={newCategory.slug} onChange={(e:any)=>setNewCategory({...newCategory,slug:e.target.value})} />
+                <input className="border p-2 rounded" placeholder="imageUrl" value={newCategory.imageUrl} onChange={(e:any)=>setNewCategory({...newCategory,imageUrl:e.target.value})} />
+                <button className="bg-blue-600 text-white px-3 py-2 rounded">إضافة</button>
+              </form>
+              <table className="w-full text-sm">
+                <thead><tr><th>الاسم</th><th>slug</th><th>حذف</th></tr></thead>
+                <tbody>{categories.map((c:any)=>(
+                  <tr key={c.id} className="border-t">
+                    <td>{c.name}</td><td>{c.slug}</td>
+                    <td><button onClick={async ()=>{await fetch(`/api/dashboard/categories?id=${c.id}`,{method:'DELETE'});loadAll();}} className="text-red-600">حذف</button></td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
+            <div className="bg-white rounded shadow p-4 space-y-3">
+              <h2 className="font-bold">الكتالوج</h2>
+              <form className="flex gap-2 flex-wrap" onSubmit={async (e)=>{e.preventDefault(); await fetch('/api/dashboard/catalog',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(newProduct)}); loadAll();}}>
+                <input className="border p-2 rounded" placeholder="العنوان" value={newProduct.title} onChange={(e:any)=>setNewProduct({...newProduct,title:e.target.value})} />
+                <input className="border p-2 rounded" placeholder="slug" value={newProduct.slug} onChange={(e:any)=>setNewProduct({...newProduct,slug:e.target.value})} />
+                <input className="border p-2 rounded" placeholder="categoryId" value={newProduct.categoryId} onChange={(e:any)=>setNewProduct({...newProduct,categoryId:e.target.value})} />
+                <input type="number" className="border p-2 rounded" placeholder="السعر" value={newProduct.price} onChange={(e:any)=>setNewProduct({...newProduct,price:Number(e.target.value)})} />
+                <input type="number" className="border p-2 rounded" placeholder="سعر المقارنة" value={newProduct.compareAtPrice} onChange={(e:any)=>setNewProduct({...newProduct,compareAtPrice:Number(e.target.value)})} />
+                <input className="border p-2 rounded" placeholder="imageUrl" value={newProduct.imageUrl} onChange={(e:any)=>setNewProduct({...newProduct,imageUrl:e.target.value})} />
+                <label className="flex items-center gap-2"><input type="checkbox" checked={!!newProduct.featured} onChange={(e:any)=>setNewProduct({...newProduct,featured:e.target.checked})} />مميز</label>
+                <button className="bg-blue-600 text-white px-3 py-2 rounded">إضافة</button>
+              </form>
+              <table className="w-full text-sm">
+                <thead><tr><th>العنوان</th><th>slug</th><th>السعر</th><th>حذف</th></tr></thead>
+                <tbody>{catalog.map((p:any)=>(
+                  <tr key={p.id} className="border-t">
+                    <td>{p.title}</td><td>{p.slug}</td><td>{p.price}</td>
+                    <td><button onClick={async ()=>{await fetch(`/api/dashboard/catalog?id=${p.id}`,{method:'DELETE'});loadAll();}} className="text-red-600">حذف</button></td>
+                  </tr>
+                ))}</tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {tab === 'landing' && (
+          <div className="bg-white rounded shadow p-4 space-y-3">
+            <h2 className="font-bold">صفحات الهبوط</h2>
+            <form className="flex gap-2 flex-wrap" onSubmit={async (e)=>{e.preventDefault(); await fetch('/api/dashboard/landing-pages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(newLanding)}); loadAll();}}>
+              <input className="border p-2 rounded" placeholder="العنوان" value={newLanding.title} onChange={(e:any)=>setNewLanding({...newLanding,title:e.target.value})} />
+              <input className="border p-2 rounded" placeholder="slug" value={newLanding.slug} onChange={(e:any)=>setNewLanding({...newLanding,slug:e.target.value})} />
+              <input className="border p-2 rounded" placeholder="productId" value={newLanding.productId} onChange={(e:any)=>setNewLanding({...newLanding,productId:e.target.value})} />
+              <input className="border p-2 rounded" placeholder="templateId" value={newLanding.templateId} onChange={(e:any)=>setNewLanding({...newLanding,templateId:e.target.value})} />
+              <input className="border p-2 rounded" placeholder="heroHeadline" value={newLanding.heroHeadline} onChange={(e:any)=>setNewLanding({...newLanding,heroHeadline:e.target.value})} />
+              <input className="border p-2 rounded" placeholder="customPixelId" value={newLanding.customPixelId} onChange={(e:any)=>setNewLanding({...newLanding,customPixelId:e.target.value})} />
+              <input type="number" className="border p-2 rounded" placeholder="orderBumpPrice" value={newLanding.orderBumpPrice} onChange={(e:any)=>setNewLanding({...newLanding,orderBumpPrice:Number(e.target.value)})} />
+              <button className="bg-blue-600 text-white px-3 py-2 rounded">إنشاء</button>
+            </form>
+            <table className="w-full text-sm">
+              <thead><tr><th>العنوان</th><th>slug</th><th>فتح</th><th>نسخ رابط الإعلان</th><th>حذف</th></tr></thead>
+              <tbody>{landingPages.map((lp:any)=>(
+                <tr key={lp.id} className="border-t">
+                  <td>{lp.title}</td><td>{lp.slug}</td>
+                  <td><a href={`/p/${lp.slug}`} target="_blank" rel="noreferrer" className="text-blue-600">فتح</a></td>
+                  <td><button onClick={()=>{navigator.clipboard.writeText(window.location.origin+`/p/${lp.slug}`);}} className="bg-gray-100 px-2 py-1 rounded text-xs">نسخ رابط الإعلان</button></td>
+                  <td><button onClick={async ()=>{await fetch(`/api/dashboard/landing-pages?id=${lp.id}`,{method:'DELETE'});loadAll();}} className="text-red-600">حذف</button></td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+        )}
         {tab === 'store' && (
           <div className="bg-white rounded shadow p-4 space-y-3">
             <h2 className="font-bold">المتجر والشحن</h2>

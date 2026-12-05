@@ -27,6 +27,8 @@ export const storeSettings = pgTable('store_settings', {
   templateId: text('template_id').default('electronics'),
   themeConfig: jsonb('theme_config'),
   pageBlocks: jsonb('page_blocks'),
+  storeMode: text('store_mode').default('full_store'),
+  cinematicTheme: jsonb('cinematic_theme'),
   updatedAt: timestamp('updated_at'),
 });
 export const productConfig = pgTable('product_config', {
@@ -125,5 +127,68 @@ export const chatLeads = pgTable('chat_leads', {
   source: text('source').default('mini-manychat'),
   couponUnlocked: text('coupon_unlocked'),
   notes: text('notes'),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const branches = pgTable('branches', {
+  id: serial('id').primaryKey(),
+  name: text('name'),
+  slug: text('slug').unique(),
+  city: text('city'),
+  governorate: text('governorate'),
+  address: text('address'),
+  phone: text('phone'),
+  whatsapp: text('whatsapp'),
+  workingHours: text('working_hours'),
+  mapUrl: text('map_url'),
+  pickupEnabled: boolean('pickup_enabled').default(true),
+  isActive: boolean('is_active').default(true),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const categories = pgTable('categories', {
+  id: serial('id').primaryKey(),
+  name: text('name'),
+  slug: text('slug').unique(),
+  description: text('description'),
+  imageUrl: text('image_url'),
+  sortOrder: integer('sort_order').default(0),
+  isActive: boolean('is_active').default(true),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const catalogProducts = pgTable('catalog_products', {
+  id: serial('id').primaryKey(),
+  categoryId: integer('category_id'),
+  title: text('title'),
+  slug: text('slug').unique(),
+  subtitle: text('subtitle'),
+  description: text('description'),
+  price: integer('price'),
+  compareAtPrice: integer('compare_at_price'),
+  images: jsonb('images'),
+  variants: jsonb('variants'),
+  bundles: jsonb('bundles'),
+  branchStock: jsonb('branch_stock'),
+  featured: boolean('featured').default(false),
+  isActive: boolean('is_active').default(true),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const landingPages = pgTable('landing_pages', {
+  id: serial('id').primaryKey(),
+  slug: text('slug').unique(),
+  title: text('title'),
+  productId: integer('product_id'),
+  templateId: text('template_id').default('electronics'),
+  themeConfig: jsonb('theme_config'),
+  pageBlocks: jsonb('page_blocks'),
+  heroHeadline: text('hero_headline'),
+  heroSubheadline: text('hero_subheadline'),
+  customPixelId: text('custom_pixel_id'),
+  orderBumpEnabled: boolean('order_bump_enabled').default(true),
+  orderBumpPrice: integer('order_bump_price').default(99),
+  isActive: boolean('is_active').default(true),
+  views: integer('views').default(0),
   createdAt: timestamp('created_at').defaultNow(),
 });

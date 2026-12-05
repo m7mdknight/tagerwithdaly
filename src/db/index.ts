@@ -3,7 +3,7 @@ import { drizzle as drizzlePglite } from 'drizzle-orm/pglite';
 import { Pool } from 'pg';
 import { PGlite } from '@electric-sql/pglite';
 import * as schema from './schema';
-import { storeSettings, productConfig, inventoryItems, stockMovements, expenses, affiliates, affiliatePayouts, chatLeads } from './schema';
+import { storeSettings, productConfig, inventoryItems, stockMovements, expenses, affiliates, affiliatePayouts, chatLeads, branches, categories, catalogProducts, landingPages } from './schema';
 
 let _db: any = null;
 
@@ -137,6 +137,65 @@ const CREATE_TABLES = [
     notes text,
     created_at timestamp DEFAULT now()
   )`,
+  `CREATE TABLE IF NOT EXISTS branches (
+    id serial PRIMARY KEY,
+    name text,
+    slug text UNIQUE,
+    city text,
+    governorate text,
+    address text,
+    phone text,
+    whatsapp text,
+    working_hours text,
+    map_url text,
+    pickup_enabled boolean DEFAULT true,
+    is_active boolean DEFAULT true,
+    created_at timestamp DEFAULT now()
+  )`,
+  `CREATE TABLE IF NOT EXISTS categories (
+    id serial PRIMARY KEY,
+    name text,
+    slug text UNIQUE,
+    description text,
+    image_url text,
+    sort_order integer DEFAULT 0,
+    is_active boolean DEFAULT true,
+    created_at timestamp DEFAULT now()
+  )`,
+  `CREATE TABLE IF NOT EXISTS catalog_products (
+    id serial PRIMARY KEY,
+    category_id integer,
+    title text,
+    slug text UNIQUE,
+    subtitle text,
+    description text,
+    price integer,
+    compare_at_price integer,
+    images jsonb,
+    variants jsonb,
+    bundles jsonb,
+    branch_stock jsonb,
+    featured boolean DEFAULT false,
+    is_active boolean DEFAULT true,
+    created_at timestamp DEFAULT now()
+  )`,
+  `CREATE TABLE IF NOT EXISTS landing_pages (
+    id serial PRIMARY KEY,
+    slug text UNIQUE,
+    title text,
+    product_id integer,
+    template_id text DEFAULT 'electronics',
+    theme_config jsonb,
+    page_blocks jsonb,
+    hero_headline text,
+    hero_subheadline text,
+    custom_pixel_id text,
+    order_bump_enabled boolean DEFAULT true,
+    order_bump_price integer DEFAULT 99,
+    is_active boolean DEFAULT true,
+    views integer DEFAULT 0,
+    created_at timestamp DEFAULT now()
+  )`,
 ];
 
 export async function ensureInitialized() {
@@ -154,6 +213,8 @@ export async function ensureInitialized() {
     "ALTER TABLE store_settings ADD COLUMN IF NOT EXISTS template_id text DEFAULT 'electronics'",
     "ALTER TABLE store_settings ADD COLUMN IF NOT EXISTS theme_config jsonb",
     "ALTER TABLE store_settings ADD COLUMN IF NOT EXISTS page_blocks jsonb",
+    "ALTER TABLE store_settings ADD COLUMN IF NOT EXISTS store_mode text DEFAULT 'full_store'",
+    "ALTER TABLE store_settings ADD COLUMN IF NOT EXISTS cinematic_theme jsonb",
     "ALTER TABLE orders ADD COLUMN IF NOT EXISTS unit_cost integer DEFAULT 0",
     "ALTER TABLE orders ADD COLUMN IF NOT EXISTS affiliate_code text",
     "ALTER TABLE orders ADD COLUMN IF NOT EXISTS affiliate_commission integer DEFAULT 0",
@@ -218,4 +279,44 @@ export async function ensureInitialized() {
   }
 
 }
+
+  // seed branches
+  const brRows = await db.select().from(branches).limit(1);
+  if (brRows.length === 0) {
+    await db.insert(branches).values([
+      { name: 'فرع مدينة نصر', slug: 'cairo-nasr-city', city: 'القاهرة', governorate: 'القاهرة', address: 'مدينة نصر، القاهرة', phone: '01000000001', whatsapp: '201000000001', workingHours: '10:00-22:00', pickupEnabled: true, isActive: true },
+      { name: 'فرع المهندسين', slug: 'giza-mohandessin', city: 'الجيزة', governorate: 'الجيزة', address: 'المهندسين، الجيزة', phone: '01000000002', whatsapp: '201000000002', workingHours: '10:00-22:00', pickupEnabled: true, isActive: true },
+      { name: 'فرع سموحة', slug: 'alex-smouha', city: 'الإسكندرية', governorate: 'الإسكندرية', address: 'سموحة، الإسكندرية', phone: '01000000003', whatsapp: '201000000003', workingHours: '10:00-22:00', pickupEnabled: true, isActive: true },
+    ]);
+  }
+  // seed categories
+  const catRows = await db.select().from(categories).limit(1);
+  if (catRows.length === 0) {
+    await db.insert(categories).values([
+      { name: 'ساعات ذكية', slug: 'smart-watches', description: 'ساعات ذكية وم trackers', sortOrder: 1, isActive: true },
+      { name: 'سماعات', slug: 'audio', description: 'سماعات لاسلكية', sortOrder: 2, isActive: true },
+      { name: 'إكسسوارات', slug: 'accessories', description: 'إكسسوارات متنوعة', sortOrder: 3, isActive: true },
+      { name: 'عروض', slug: 'offers', description: 'عروض خاصة', sortOrder: 4, isActive: true },
+    ]);
+  }
+  // seed catalog products
+  const cpRows = await db.select().from(catalogProducts).limit(1);
+  if (cpRows.length === 0) {
+    await db.insert(catalogProducts).values([
+      { title: 'ساعة ذكية برو', slug: 'smart-watch-pro', subtitle: 'الأكثر مبيعاً', description: 'ساعة ذكية متقدمة', price: 1200, compareAtPrice: 1500, images: ['https://placehold.co/600x600'], featured: true, isActive: true },
+      { title: 'سماعات لاسلكية', slug: 'wireless-earbuds', subtitle: 'جودة صوت عالية', description: 'سماعات بلوتوث', price: 450, compareAtPrice: 600, images: ['https://placehold.co/600x600'], featured: true, isActive: true },
+      { title: 'شاحن سريع', slug: 'fast-charger', subtitle: '20W', description: 'شاحن سريع USB-C', price: 150, compareAtPrice: 200, images: ['https://placehold.co/600x600'], featured: false, isActive: true },
+      { title: 'غلاف حماية', slug: 'phone-case', subtitle: 'متين', description: 'غلاف حماية للهاتف', price: 80, compareAtPrice: 120, images: ['https://placehold.co/600x600'], featured: false, isActive: true },
+      { title: 'باور بانك', slug: 'power-bank', subtitle: '10000mAh', description: 'باور بانك', price: 300, compareAtPrice: 400, images: ['https://placehold.co/600x600'], featured: false, isActive: true },
+      { title: 'عرض صيفي', slug: 'summer-offer-bundle', subtitle: 'عرض خاص', description: 'حزمة صيفية', price: 900, compareAtPrice: 1200, images: ['https://placehold.co/600x600'], featured: true, isActive: true },
+    ]);
+  }
+  // seed landing pages
+  const lpRows = await db.select().from(landingPages).limit(1);
+  if (lpRows.length === 0) {
+    await db.insert(landingPages).values([
+      { slug: 'smart-watch-pro', title: 'ساعة ذكية برو', templateId: 'electronics', heroHeadline: 'ساعة ذكية برو', heroSubheadline: 'الأكثر مبيعاً', orderBumpEnabled: true, orderBumpPrice: 99, isActive: true },
+      { slug: 'summer-offer', title: 'عرض الصيف', templateId: 'electronics', heroHeadline: 'عرض الصيف', heroSubheadline: 'خصومات كبيرة', orderBumpEnabled: true, orderBumpPrice: 99, isActive: true },
+    ]);
+  }
 }
