@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0b0f19"/><stop offset="100%" stop-color="#111827"/></linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
+  </defs>
+  <rect width="800" height="480" rx="16" fill="url(#bg)"/>
+  <!-- Header -->
+  <rect x="20" y="18" width="760" height="48" rx="10" fill="#161f33" stroke="#26324d"/>
+  <text x="755" y="48" text-anchor="end" fill="#f59e0b" font-family="Segoe UI, sans-serif" font-size="18" font-weight="800">TagerWithDaly</text>
+  <rect x="260" y="29" width="280" height="26" rx="13" fill="#0f172a" stroke="#334155"/>
+  <text x="400" y="46" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">Search 12+ Flagship Products...</text>
+  <rect x="36" y="28" width="90" height="28" rx="8" fill="url(#gold)"/>
+  <text x="81" y="46" text-anchor="middle" fill="#0b0f19" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700">Cart (2)</text>
+  <!-- Hero Stage -->
+  <rect x="20" y="80" width="760" height="170" rx="14" fill="#131c31" stroke="#f59e0b" stroke-opacity="0.35"/>
+  <rect x="570" y="96" width="190" height="24" rx="12" fill="#dc2626" fill-opacity="0.2" stroke="#ef4444"/>
+  <text x="665" y="112" text-anchor="middle" fill="#fca5a5" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700">🔥 24 Live Viewers Now</text>
+  <text x="755" y="155" text-anchor="end" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="26" font-weight="800">Flagship Multi-Branch &amp; COD Store</text>
+  <text x="755" y="182" text-anchor="end" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="13">Full Storefront • 3 Branches • Unlimited /p/[slug] Ad Landing Pages</text>
+  <rect x="615" y="198" width="140" height="36" rx="10" fill="url(#gold)"/>
+  <text x="685" y="221" text-anchor="middle" fill="#0b0f19" font-family="Segoe UI, sans-serif" font-size="13" font-weight="800">Shop Now →</text>
+  <rect x="44" y="100" width="180" height="130" rx="12" fill="#1e293b" stroke="#334155"/>
+  <text x="134" y="160" text-anchor="middle" fill="#f59e0b" font-family="Segoe UI, sans-serif" font-size="28">⌚</text>
+  <text x="134" y="190" text-anchor="middle" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">Ultra Watch Pro</text>
+  <text x="134" y="210" text-anchor="middle" fill="#34d399" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">899 EGP</text>
+  <!-- Product Grid -->
+  <g font-family="Segoe UI, sans-serif">
+    <rect x="20" y="266" width="178" height="162" rx="12" fill="#161f33" stroke="#26324d"/>
+    <text x="109" y="325" text-anchor="middle" font-size="26">🎧</text>
+    <text x="109" y="355" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">AirPods Pro Max</text>
+    <text x="109" y="376" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">650 EGP</text>
+    <rect x="45" y="390" width="128" height="24" rx="6" fill="#2563eb"/><text x="109" y="406" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">Add to Cart</text>
+
+    <rect x="214" y="266" width="178" height="162" rx="12" fill="#161f33" stroke="#26324d"/>
+    <text x="303" y="325" text-anchor="middle" font-size="26">🧴</text>
+    <text x="303" y="355" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Royal Oud 100ml</text>
+    <text x="303" y="376" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">790 EGP</text>
+    <rect x="239" y="390" width="128" height="24" rx="6" fill="#2563eb"/><text x="303" y="406" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">Add to Cart</text>
+
+    <rect x="408" y="266" width="178" height="162" rx="12" fill="#161f33" stroke="#26324d"/>
+    <text x="497" y="325" text-anchor="middle" font-size="26">☕</text>
+    <text x="497" y="355" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Smart Espresso</text>
+    <text x="497" y="376" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">1,250 EGP</text>
+    <rect x="433" y="390" width="128" height="24" rx="6" fill="#2563eb"/><text x="497" y="406" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">Add to Cart</text>
+
+    <rect x="602" y="266" width="178" height="162" rx="12" fill="#161f33" stroke="#26324d"/>
+    <text x="691" y="325" text-anchor="middle" font-size="26">⌚</text>
+    <text x="691" y="355" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Titanium Watch S9</text>
+    <text x="691" y="376" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">1,199 EGP</text>
+    <rect x="627" y="390" width="128" height="24" rx="6" fill="#2563eb"/><text x="691" y="406" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">Add to Cart</text>
+  </g>
+  <!-- Footer -->
+  <text x="400" y="460" text-anchor="middle" fill="#64748b" font-family="Segoe UI, sans-serif" font-size="11">Built by Mo Daly • iconicma.com</text>
+</svg>

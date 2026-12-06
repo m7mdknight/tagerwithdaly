@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480">
+  <rect width="800" height="480" rx="16" fill="#0b0f19"/>
+  <!-- Right RTL Sidebar -->
+  <rect x="610" y="16" width="174" height="448" rx="12" fill="#111827" stroke="#1e293b"/>
+  <text x="697" y="48" text-anchor="middle" fill="#f59e0b" font-family="Segoe UI, sans-serif" font-size="15" font-weight="800">TagerWithDaly</text>
+  <g font-family="Segoe UI, sans-serif" font-size="11" fill="#cbd5e1" text-anchor="end">
+    <rect x="622" y="64" width="150" height="28" rx="6" fill="#2563eb"/><text x="760" y="82" fill="#fff" font-weight="700">Orders &amp; COD (Bosta)</text>
+    <text x="760" y="114">Drag &amp; Drop Builder</text>
+    <text x="760" y="142">Branches (3)</text>
+    <text x="760" y="170">Categories &amp; Catalog</text>
+    <text x="760" y="198">Landing Pages /p/[slug]</text>
+    <text x="760" y="226">Warehouse &amp; Suppliers</text>
+    <text x="760" y="254">CFO Accounting &amp; P&amp;L</text>
+    <text x="760" y="282">Affiliates &amp; Payouts</text>
+    <text x="760" y="310">Meta Comment-to-DM</text>
+    <text x="760" y="338">Pixels &amp; CAPI</text>
+  </g>
+  <!-- Top Bar -->
+  <rect x="20" y="16" width="576" height="48" rx="12" fill="#111827" stroke="#1e293b"/>
+  <rect x="34" y="26" width="170" height="28" rx="8" fill="#10b981"/>
+  <text x="119" y="44" text-anchor="middle" fill="#0b0f19" font-family="Segoe UI, sans-serif" font-size="11" font-weight="800">Mode: Full Store ⇄ 1-Page</text>
+  <rect x="218" y="26" width="150" height="28" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="293" y="44" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">Ctrl+K Quick Jump</text>
+  <rect x="382" y="26" width="198" height="28" rx="8" fill="#f59e0b"/>
+  <text x="481" y="44" text-anchor="middle" fill="#0b0f19" font-family="Segoe UI, sans-serif" font-size="11" font-weight="800">✨ 60-Second Setup Wizard</text>
+  <!-- KPI Cards -->
+  <g font-family="Segoe UI, sans-serif">
+    <rect x="20" y="80" width="134" height="76" rx="12" fill="#161f33" stroke="#26324d"/>
+    <text x="87" y="106" text-anchor="middle" fill="#94a3b8" font-size="11">Net Profit</text>
+    <text x="87" y="136" text-anchor="middle" fill="#34d399" font-size="18" font-weight="800">48,250 EGP</text>
+
+    <rect x="167" y="80" width="134" height="76" rx="12" fill="#161f33" stroke="#26324d"/>
+    <text x="234" y="106" text-anchor="middle" fill="#94a3b8" font-size="11">Confirm Rate</text>
+    <text x="234" y="136" text-anchor="middle" fill="#60a5fa" font-size="18" font-weight="800">84.2%</text>
+
+    <rect x="314" y="80" width="134" height="76" rx="12" fill="#161f33" stroke="#26324d"/>
+    <text x="381" y="106" text-anchor="middle" fill="#94a3b8" font-size="11">ROAS</text>
+    <text x="381" y="136" text-anchor="middle" fill="#f59e0b" font-size="18" font-weight="800">4.8x</text>
+
+    <rect x="461" y="80" width="135" height="76" rx="12" fill="#161f33" stroke="#26324d"/>
+    <text x="528" y="106" text-anchor="middle" fill="#94a3b8" font-size="11">Chat Leads</text>
+    <text x="528" y="136" text-anchor="middle" fill="#c084fc" font-size="18" font-weight="800">312</text>
+  </g>
+  <!-- CFO Chart + Comment-to-DM Simulator -->
+  <rect x="20" y="172" width="576" height="145" rx="12" fill="#111827" stroke="#1e293b"/>
+  <text x="40" y="198" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">CFO Revenue vs Net Profit &amp; Top Governorates</text>
+  <rect x="40" y="255" width="42" height="45" rx="4" fill="#3b82f6"/>
+  <rect x="98" y="230" width="42" height="70" rx="4" fill="#3b82f6"/>
+  <rect x="156" y="210" width="42" height="90" rx="4" fill="#10b981"/>
+  <rect x="214" y="220" width="42" height="80" rx="4" fill="#10b981"/>
+  <rect x="272" y="195" width="42" height="105" rx="4" fill="#f59e0b"/>
+  <rect x="330" y="215" width="42" height="85" rx="4" fill="#7c8cff"/>
+  <text x="490" y="238" text-anchor="middle" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">Cairo: 42% • Giza: 24%</text>
+  <text x="490" y="260" text-anchor="middle" fill="#34d399" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700">Bosta CSV + A6 Waybill Ready</text>
+
+  <rect x="20" y="332" width="576" height="132" rx="12" fill="#131c31" stroke="#7c8cff" stroke-opacity="0.5"/>
+  <text x="40" y="360" fill="#7c8cff" font-family="Segoe UI, sans-serif" font-size="13" font-weight="800">🤖 Native Meta Comment-to-DM &amp; Message Auto-Reply Simulator</text>
+  <text x="40" y="388" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="11">Trigger Keyword: "تم" / "السعر" → Public Reply: "تم الرد في الخاص 📩"</text>
+  <text x="40" y="412" fill="#34d399" font-family="Segoe UI, sans-serif" font-size="11">Private DM Sent Automatically: "أهلاً! ده رابط العرض الخاص بيك 👇 /p/smart-watch-pro"</text>
+  <text x="40" y="442" fill="#64748b" font-family="Segoe UI, sans-serif" font-size="10">Webhook: /api/webhooks/meta • Zero ManyChat Fees • Unlimited Contacts</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480">
+  <rect width="800" height="480" rx="16" fill="#0b0f19"/>
+  <rect x="24" y="20" width="752" height="58" rx="12" fill="#111827" stroke="#f59e0b" stroke-opacity="0.5"/>
+  <text x="752" y="55" text-anchor="end" fill="#f59e0b" font-family="Segoe UI, sans-serif" font-size="20" font-weight="800">TagerWithDaly Affiliate Portal (/affiliate)</text>
+  <rect x="40" y="34" width="130" height="30" rx="15" fill="#f59e0b"/>
+  <text x="105" y="54" text-anchor="middle" fill="#0b0f19" font-family="Segoe UI, sans-serif" font-size="12" font-weight="800">🏆 GOLD TIER</text>
+  <!-- KPIs -->
+  <g font-family="Segoe UI, sans-serif">
+    <rect x="24" y="96" width="174" height="84" rx="12" fill="#161f33" stroke="#26324d"/>
+    <text x="111" y="124" text-anchor="middle" fill="#94a3b8" font-size="11">Total Clicks</text>
+    <text x="111" y="156" text-anchor="middle" fill="#60a5fa" font-size="22" font-weight="800">1,842</text>
+
+    <rect x="216" y="96" width="174" height="84" rx="12" fill="#161f33" stroke="#26324d"/>
+    <text x="303" y="124" text-anchor="middle" fill="#94a3b8" font-size="11">Delivered Orders</text>
+    <text x="303" y="156" text-anchor="middle" fill="#34d399" font-size="22" font-weight="800">64</text>
+
+    <rect x="408" y="96" width="174" height="84" rx="12" fill="#161f33" stroke="#26324d"/>
+    <text x="495" y="124" text-anchor="middle" fill="#94a3b8" font-size="11">Total Earned</text>
+    <text x="495" y="156" text-anchor="middle" fill="#f59e0b" font-size="22" font-weight="800">9,600 EGP</text>
+
+    <rect x="600" y="96" width="176" height="84" rx="12" fill="#161f33" stroke="#26324d"/>
+    <text x="688" y="124" text-anchor="middle" fill="#94a3b8" font-size="11">Pending Payout</text>
+    <text x="688" y="156" text-anchor="middle" fill="#c084fc" font-size="22" font-weight="800">2,400 EGP</text>
+  </g>
+  <!-- Marketing Kit -->
+  <rect x="24" y="198" width="752" height="258" rx="14" fill="#111827" stroke="#1e293b"/>
+  <text x="752" y="230" text-anchor="end" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="16" font-weight="800">📦 Marketing Kit — 1-Click Affiliate Links (30-Day Cookie)</text>
+  <rect x="44" y="250" width="712" height="44" rx="10" fill="#161f33" stroke="#26324d"/>
+  <text x="62" y="277" fill="#94a3b8" font-family="monospace" font-size="12">https://yourstore.pages.dev/?ref=DEMO10</text>
+  <rect x="630" y="259" width="110" height="26" rx="6" fill="#2563eb"/>
+  <text x="685" y="276" text-anchor="middle" fill="#fff" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700">Copy Link</text>
+
+  <rect x="44" y="308" width="712" height="44" rx="10" fill="#161f33" stroke="#26324d"/>
+  <text x="62" y="335" fill="#94a3b8" font-family="monospace" font-size="12">https://yourstore.pages.dev/p/smart-watch-pro?ref=DEMO10</text>
+  <rect x="630" y="317" width="110" height="26" rx="6" fill="#10b981"/>
+  <text x="685" y="334" text-anchor="middle" fill="#0b0f19" font-family="Segoe UI, sans-serif" font-size="11" font-weight="800">Copy Ad Funnel</text>
+
+  <rect x="44" y="366" width="712" height="68" rx="10" fill="#131c31" stroke="#f59e0b" stroke-opacity="0.4"/>
+  <text x="736" y="392" text-anchor="end" fill="#f59e0b" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700">Ready Arabic Ad Copy + Vodafone Cash / InstaPay Payouts</text>
+  <text x="736" y="416" text-anchor="end" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11">Built by Mo Daly • iconicma.com — 100% Free Open Source</text>
+</svg>

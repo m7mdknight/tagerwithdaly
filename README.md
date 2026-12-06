@@ -1,206 +1,129 @@
-# TagerWithDaly — 100% Free E-Commerce Engine 🛍️
-
 <div align="center">
 
-# TagerWithDaly
+# 🛍️ TagerWithDaly — 100% Free Open-Source E-Commerce Engine
+**منصة تجارة إلكترونية مفتوحة المصدر ومجانية 100% — متجر متعدد الفروع والأقسام + منشئ صفحات هبوط للإعلانات (`/p/[slug]`) + رد تلقائي على الكومنتات والرسائل + مخزن وحسابات وأفلييت**
 
-**The 100% Free, Open-Source, Single-Page Ads Storefront & COD Engine**  
-**محرك تجارة إلكترونية من صفحة واحدة — 100% مجاني ومفتوح المصدر**
+[![MIT License](https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge)](LICENSE)
+[![Cloudflare Pages](https://img.shields.io/badge/Frontend-Cloudflare_Pages-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://pages.cloudflare.com)
+[![Cloudflare Workers](https://img.shields.io/badge/Backend-Cloudflare_Workers-F38020?style=for-the-badge&logo=cloudflareworkers&logoColor=white)](https://workers.cloudflare.com)
+[![Neon PostgreSQL](https://img.shields.io/badge/Database-Neon_PostgreSQL-00E599?style=for-the-badge&logo=postgresql&logoColor=black)](https://neon.tech)
+[![Cloudflare R2](https://img.shields.io/badge/Images-Cloudflare_R2_(0_Egress)-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/r2/)
+[![Built by Mo Daly](https://img.shields.io/badge/Built_by-Mo_Daly_•_iconicma.com-111827?style=for-the-badge)](https://iconicma.com)
 
-<br>
+<br/>
 
-[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Cloudflare Pages](https://img.shields.io/badge/Deploy-Cloudflare_Pages-F38020?logo=cloudflare&logoColor=white)](https://pages.cloudflare.com/)
-[![Cloudflare Workers](https://img.shields.io/badge/Runtime-Cloudflare_Workers-F38020?logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
-[![Neon PostgreSQL](https://img.shields.io/badge/Database-Neon_PostgreSQL-00E599?logo=postgresql&logoColor=white)](https://neon.tech/)
-[![Cloudflare R2](https://img.shields.io/badge/Storage-Cloudflare_R2-F38020?logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/r2/)
-[![Built by Mo Daly](https://img.shields.io/badge/Built_by-Mo_Daly-111827?logo=globe&logoColor=white)](https://iconicma.com)
-
-<br>
-
-> **Zero Vercel. Zero paid tiers. Zero lock-in.** Deploy on Cloudflare's free tier in minutes.  
-> **بدون Vercel. بدون مستويات مدفوعة. بدون قيود.** انشر على المستوى المجاني لـ Cloudflare في دقائق.
+[![Deploy to Cloudflare Pages](https://img.shields.io/badge/🚀_Deploy_Free_on-Cloudflare_Pages-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
+&nbsp;
+[![Self-Host Guide PDF](https://img.shields.io/badge/📘_دليل_النشر_المجاني-PDF_AR-2563eb?style=for-the-badge)](docs/TagerWithDaly_Self_Host_Guide_AR.pdf)
+&nbsp;
+[![Presenter Guide PDF](https://img.shields.io/badge/🎤_دليل_الشرح_المفصل-PDF_AR-7c3aed?style=for-the-badge)](docs/TagerWithDaly_Presenter_Guide_AR.pdf)
 
 </div>
 
 ---
 
-## 📚 Arabic Guides (PDF) / الأدلة بالعربية (PDF)
+## 🖼️ جولة بصرية في واجهة المتجر والداشبورد (Visual Showcase)
 
-Download the complete Arabic guides:
-
-| Guide | Description | Download |
-|---|---|---|
-| **Self-Host Guide for Store Owners** | دليل Self-Host لمالكي المتاجر — الإعداد، النشر، البيئة، Pixel، Telegram | [⬇️ docs/TagerWithDaly_Self_Host_Guide_AR.pdf](docs/TagerWithDaly_Self_Host_Guide_AR.pdf) |
-| **Full Presenter & Demo Guide** | دليل العرض والعرض التوضيحي الكامل — شرح كل الميزات، السيناريوهات، التدريب | [⬇️ docs/TagerWithDaly_Presenter_Guide_AR.pdf](docs/TagerWithDaly_Presenter_Guide_AR.pdf) |
-
-> Also available as HTML: [`docs/self-host-guide-ar.html`](docs/self-host-guide-ar.html) · [`docs/presenter-guide-ar.html`](docs/presenter-guide-ar.html)
+| واجهة المتجر الفخمة (Desktop Flagship) | واجهة الموبايل + Bottom Navbar + صفحات الهبوط |
+| :---: | :---: |
+| ![Storefront Desktop](docs/screenshots/storefront-desktop.svg) | ![Storefront Mobile](docs/screenshots/storefront-mobile-bottomnav.svg) |
+| **لوحة الإدارة الاحترافية (Sidebar + CFO + Meta Auto-Reply)** | **بوابة المسوقين (`/affiliate` + Marketing Kit)** |
+| ![Admin Dashboard](docs/screenshots/admin-dashboard.svg) | ![Affiliate Portal](docs/screenshots/affiliate-portal.svg) |
 
 ---
 
-## 🆚 Comparison: TagerWithDaly vs The Market
+## 🆚 مقارنة صريحة: TagerWithDaly مقابل EasyOrder و Shopify و Vendora
 
-| Feature | **TagerWithDaly** | EasyOrder | Genotex | ManyChat |
-|---|---|---|---|---|
-| **Price** | **100% Free / OSS** | Paid (SaaS) | Paid (SaaS) | Paid (SaaS) |
-| **Self-Host** | ✅ Full control | ❌ | ❌ | ❌ |
-| **One-Page Ads Storefront** | ✅ | ✅ | ✅ | ❌ |
-| **Order Bump + 1-Click Upsell** | ✅ | ✅ | ✅ | ❌ |
-| **Drag & Drop Builder + 5 Niche Templates** | ✅ | ❌ | ❌ | ❌ |
-| **COD + 7 Statuses + Bosta CSV + Printable Waybill** | ✅ Genotex-class | ❌ | ✅ | ❌ |
-| **Warehouse & Auto Stock Deduction** | ✅ | ❌ | ✅ | ❌ |
-| **CFO Accounting (P&L, ROAS, CPA, SVG Charts)** | ✅ | ❌ | ❌ | ❌ |
-| **Full Affiliate System + `/affiliate` Portal** | ✅ | ❌ | ❌ | ❌ |
-| **Mini-ManyChat Pro + Abandoned Checkout Recovery** | ✅ | ❌ | ❌ | ✅ (paid) |
-| **Meta/TikTok Pixel & CAPI** | ✅ | ✅ | ✅ | ✅ |
-| **Vendor Lock-in** | ❌ None | ✅ | ✅ | ✅ |
-| **Open Source** | ✅ MIT | ❌ | ❌ | ❌ |
-
----
-
-## ✨ Complete Feature Breakdown / تفصيل الميزات
-
-### 1. One-Page Ads Storefront / متجر إعلانات من صفحة واحدة
-- **EN:** High-converting single-page product landing page optimized for ad traffic (Meta/TikTok). Mobile-first, fast, SEO-friendly.
-- **AR:** صفحة هبوط من صفحة واحدة عالية التحويل، مُحسّنة لحركة الإعلانات (Meta/TikTok). مُصممة للجوال أولاً، سريعة، وصديقة لمحركات البحث.
-
-### 2. Order Bump + 1-Click Upsell / إضافة طلب + بيع إضافي بضغطة واحدة
-- **EN:** Boost AOV with in-cart order bumps and post-purchase 1-click upsells — no re-entering payment details.
-- **AR:** ارفع متوسط قيمة الطلب (AOV) بإضافات داخل السلة وبيع إضافي بضغطة واحدة بعد الشراء — بدون إعادة إدخال بيانات الدفع.
-
-### 3. Drag & Drop Builder + 5 Niche Templates / منشئ سحب وإفلات + 5 قوالب
-- **EN:** Visual page builder with 5 niche-ready templates (fashion, beauty, electronics, home, gadgets). No code required.
-- **AR:** منشئ صفحات مرئي مع 5 قوالب جاهزة (أزياء، تجميل، إلكترونيات، منزل، أدوات). بدون الحاجة لكتابة كود.
-
-### 4. Genotex-Class COD + 7 Statuses + Bosta CSV + Printable Waybill / COD بمستوى Genotex + 7 حالات + Bosta CSV + بوليصة طباعة
-- **EN:** Cash-on-delivery engine with 7 order statuses, Bosta CSV export, and printable waybills — Genotex-class fulfillment.
-- **AR:** محرك الدفع عند الاستلام (COD) مع 7 حالات طلب، تصدير Bosta CSV، وبوليصات طباعة — بمستوى Genotex.
-
-### 5. Warehouse & Auto Stock Deduction / المستودع وخصم المخزون تلقائياً
-- **EN:** Warehouse management with automatic stock deduction on confirmed orders and low-stock alerts.
-- **AR:** إدارة المستودع مع خصم المخزون تلقائياً عند تأكيد الطلب وتنبيهات انخفاض المخزون.
-
-### 6. CFO Accounting (P&L, ROAS, CPA, SVG Charts) / محاسبة CFO (P&L, ROAS, CPA, مخططات SVG)
-- **EN:** Built-in CFO dashboard: Profit & Loss, ROAS, CPA, and SVG charts — know your real margins per product/campaign.
-- **AR:** لوحة CFO مدمجة: الأرباح والخسائر، ROAS، CPA، ومخططات SVG — اعرف هوامشك الحقيقية لكل منتج/حملة.
-
-### 7. Full Affiliate System + `/affiliate` Portal / نظام عمولات كامل + بوابة `/affiliate`
-- **EN:** Complete affiliate program with referral tracking, commissions, payouts, and a dedicated `/affiliate` portal.
-- **AR:** برنامج عمولات كامل مع تتبع الإحالات، العمولات، المدفوعات، وبوابة `/affiliate` مخصصة.
-
-### 8. Mini-ManyChat Pro + Abandoned Checkout Recovery + Meta/TikTok Pixel & CAPI / Mini-ManyChat Pro + استرداد السلات المتروكة + Pixel & CAPI
-- **EN:** Mini-ManyChat Pro for automated DM flows, abandoned-checkout recovery messages, plus Meta/TikTok Pixel & Conversions API (CAPI) server-side tracking.
-- **AR:** Mini-ManyChat Pro لتدفقات الرسائل التلقائية، استرداد السلات المتروكة، بالإضافة إلى Meta/TikTok Pixel & CAPI (تتبع من جانب الخادم).
+| الميزة (Feature) | **TagerWithDaly** | **EasyOrder** | **Shopify** | **Vendora** |
+| :--- | :---: | :---: | :---: | :---: |
+| **الاشتراك الشهري (Price)** | **✅ مجاني 100% (MIT OSS)** | ❌ اشتراك شهري مدفوع | ❌ يبدأ من $29–$299/شهر | ❌ اشتراك شهري مدفوع |
+| **عمولة على الطلبات (Sales Fee)** | **✅ 0% نهائياً** | ⚠️ حسب الباقة | ❌ 0.5% – 2% | ⚠️ حسب الباقة |
+| **ملكية كاملة للكود والبيانات (Self-Host)** | **✅ ملكك 100%** | ❌ SaaS مغلق | ❌ SaaS مغلق | ❌ SaaS مغلق |
+| **متجر كامل متعدد الفروع والأقسام** | **✅ `/`, `/categories`, `/branches`** | ⚠️ محدود | ✅ | ✅ |
+| **منشئ صفحات هبوط غير محدودة (`/p/[slug]`)** | **✅ غير محدود + Pixel لكل صفحة** | ✅ | ❌ يحتاج تطبيقات مدفوعة | ⚠️ محدود |
+| **محرر Drag & Drop + 5 قوالب جاهزة** | **✅ مدمج مجاناً** | ⚠️ محدود | ⚠️ قوالب مدفوعة ($180+) | ⚠️ محدود |
+| **Order Bump + Post-Purchase Upsell** | **✅ مدمج مجاناً** | ✅ | ❌ تطبيقات مدفوعة ($30+/شهر) | ❌ |
+| **نظام COD احترافي + بوسطة CSV + بوليصة A6/A4** | **✅ مدمج بالكامل** | ⚠️ جزئي | ❌ تطبيقات مدفوعة | ⚠️ جزئي |
+| **مخزن متكامل + موردين + خصم وإرجاع تلقائي** | **✅ مدمج مجاناً** | ❌ | ⚠️ أساسي | ⚠️ أساسي |
+| **حسابات CFO (صافي الربح، ROAS، CPA، نسب التأكيد)** | **✅ مدمج + رسوم بيانية** | ❌ | ❌ تطبيقات مدفوعة | ❌ |
+| **نظام أفلييت كامل + بوابة `/affiliate` + Marketing Kit** | **✅ مدمج مجاناً** | ❌ | ❌ تطبيقات مدفوعة ($49+/شهر) | ❌ |
+| **رد تلقائي مدمج على كومنتات ورسائل فيسبوك/إنستجرام** | **✅ مدمج + محاكي حي (`/api/webhooks/meta`)** | ❌ | ❌ (يحتاج ManyChat مدفوع) | ❌ |
+| **عداد المشاهدين اللايف + إشعارات الطلبات اللايف + Bottom Nav** | **✅ مدمج مجاناً** | ⚠️ جزئي | ❌ تطبيقات مدفوعة | ❌ |
+| **Meta & TikTok Pixel + Conversions API (CAPI)** | **✅ مدمج من السيرفر مباشرة** | ✅ | ✅ | ✅ |
+| **الاحتكار (Vendor Lock-in)** | **❌ لا يوجد** | ⚠️ نعم | ⚠️ نعم | ⚠️ نعم |
 
 ---
 
-## 🏗️ Architecture / البنية
+## 🗺️ 4 مسارات تثبيت مجانية 100% (اختر المسار الأنسب لك)
+
+يمكن لأي شخص تشغيل **`TagerWithDaly`** بالكامل مجاناً (واجهة + باك إند + قاعدة بيانات + صور + مصادقة) عبر أي مسار من المسارات الأربعة التالية:
 
 ```mermaid
-flowchart LR
-    U[👤 User / Customer] -->|HTTPS| P[Cloudflare Pages<br/>Next.js Frontend]
-    P -->|API calls| W[Cloudflare Workers<br/>Edge Runtime]
-    W -->|SQL| N[(Neon PostgreSQL)]
-    W -->|Objects| R[(Cloudflare R2<br/>Images & Assets)]
-    W -->|Events| M[Meta / TikTok<br/>Pixel & CAPI]
-    W -->|Messages| T[Telegram Bot]
-    style P fill:#F38020,color:#fff
-    style W fill:#F38020,color:#fff
-    style N fill:#00E599,color:#000
-    style R fill:#F38020,color:#fff
+flowchart TB
+    REPO["GitHub Repo: m7mdknight/tagerwithdaly"] --> P1["المسار 1 (الذهبي): Cloudflare Pages + Workers + Neon + R2 + Web Crypto Auth"]
+    REPO --> P2["المسار 2 (الأبسط All-in-One): Cloudflare Pages + Supabase (DB + Auth + Storage)"]
+    REPO --> P3["المسار 3 (بدون Cloudflare): Netlify / Render + Neon/Supabase + Cloudinary"]
+    REPO --> P4["المسار 4 (محلي فوري / VPS): npm run dev + PGlite (بدون تثبيت DB)"]
 ```
 
-**Stack:** Cloudflare Pages (frontend) → Cloudflare Workers (edge API) → Neon PostgreSQL (data) + Cloudflare R2 (assets).
+### 🥇 المسار 1 (الذهبي — الموصى به للإعلانات الضخمة): Cloudflare Full Edge Stack
+| الطبقة | الأداة المجانية | الحد المجاني |
+| :--- | :--- | :--- |
+| **الواجهة (Frontend)** | **Cloudflare Pages** | باندويدث لا محدود + SSL مجاني |
+| **الباك إند (Backend API)** | **Cloudflare Workers** | 100,000 طلب يومياً مجاناً |
+| **قاعدة البيانات (Database)** | **Neon PostgreSQL** | 0.5 GB Postgres سريع جداً |
+| **الصور (Images)** | **Cloudflare R2** | 10 GB مجاناً + **0 Egress** |
+| **المصادقة (Auth)** | **Web Crypto HMAC Auth (مدمج)** | مجاني 100% بدون حدود |
+
+**خطوات التثبيت (5 دقائق):**
+1. اعمل **Fork** لهذا المستودع على حسابك في GitHub.
+2. أنشئ قاعدة بيانات مجانية على [neon.tech](https://neon.tech) وانسخ رابط `DATABASE_URL`.
+3. افتح [Cloudflare Dashboard](https://dash.cloudflare.com) ← **Workers & Pages** ← **Create** ← اربط مستودعك.
+4. أضف متغيرات البيئة: `DATABASE_URL` و `ADMIN_PASSWORD` و `NEXT_PUBLIC_SITE_URL` (واربط R2 Bucket باسم `IMAGES_BUCKET`).
+5. اضغط **Deploy** — متجرك جاهز فوراً على `https://yourstore.pages.dev`!
 
 ---
 
-## 🚀 Local Setup / الإعداد المحلي
+### 🥈 المسار 2 (الأبسط للمبتدئين — كل شيء في حساب واحد): Cloudflare Pages + Supabase
+- **الواجهة والباك إند:** Cloudflare Pages / Workers.
+- **قاعدة البيانات + المصادقة + تخزين الصور:** **Supabase Free** (`500 MB` PostgreSQL + `1 GB` Storage + Auth في لوحة واحدة!).
+- **الخطوات:** أنشئ مشروعاً على [supabase.com](https://supabase.com) ← انسخ `DATABASE_URL` (و `SUPABASE_URL` / `SUPABASE_ANON_KEY` اختيارياً) ← ضعهم في Cloudflare Pages ← **Deploy**.
 
+---
+
+### 🥉 المسار 3 (بديل بدون Cloudflare): Netlify / Render + Neon + Cloudinary
+- **الواجهة والباك إند:** **Netlify** أو **Render** (خطة مجانية).
+- **قاعدة البيانات:** **Neon.tech** أو **Supabase**.
+- **الصور:** **Cloudinary** (`25 GB/شهر` مجاناً بضغط WebP تلقائي).
+- **المصادقة:** نظام المصادقة المستقل المدمج (`ADMIN_PASSWORD`).
+
+---
+
+### 💻 المسار 4 (التشغيل المحلي الفوري في 30 ثانية — بدون تثبيت أي قاعدة بيانات!)
+المشروع مزوّد بقاعدة بيانات **PGlite** مدمجة تعمل تلقائياً محلياً، وحشو تلقائي لـ **12 منتجاً عربياً واقعياً + 3 فروع + 4 أقسام + صفحتي هبوط**:
 ```bash
-# 1. Clone / استنساخ
 git clone https://github.com/m7mdknight/tagerwithdaly.git
 cd tagerwithdaly
-
-# 2. Install dependencies / تثبيت التبعيات
 npm install
-
-# 3. Create env file / إنشاء ملف البيئة
-cp .env.example .env.local
-
-# 4. Run dev server / تشغيل خادم التطوير
 npm run dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000). Dashboard at `/dashboard`.
-
----
-
-## ☁️ Free Cloudflare Deployment / النشر المجاني على Cloudflare
-
-1. **Fork** this repo on GitHub.
-2. Go to **Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git**.
-3. Select your forked repo. Build command: `npm run build`. Output directory: `.next` (or follow the Cloudflare Next.js adapter).
-4. Add all **Environment Variables** (see table below) in the Pages project settings.
-5. Create an **R2 bucket** (e.g. `matager-images`) and bind it as `IMAGES_BUCKET` in `wrangler.jsonc` / Pages settings.
-6. Create a **Neon** project and paste its connection string into `DATABASE_URL`.
-7. Deploy — your store is live on `*.pages.dev` (custom domain optional).
-
-> ⚠️ **No Vercel anywhere.** This project is built for Cloudflare Pages + Workers only.
+- **المتجر:** `http://localhost:3000`
+- **صفحة هبوط جاهزة:** `http://localhost:3000/p/smart-watch-pro`
+- **لوحة الإدارة:** `http://localhost:3000/dashboard` (كلمة المرور الافتراضية: `admin123`)
+- **بوابة المسوقين:** `http://localhost:3000/affiliate` (حساب تجريبي: كود `DEMO10` / PIN `1234`)
 
 ---
 
-## 🔐 Environment Variables / متغيرات البيئة
-
-| Variable | Description | Example |
-|---|---|---|
-| `DATABASE_URL` | PostgreSQL connection string (Neon) | `postgresql://user:pass@host/db?sslmode=require` |
-| `ADMIN_PASSWORD` | Password to access `/dashboard` | `your-strong-password` |
-| `NEXT_PUBLIC_SITE_URL` | Public URL of your deployed store | `https://yourstore.pages.dev` |
-| `R2_PUBLIC_URL` | Public R2 bucket URL | `https://pub-xxx.r2.dev` |
-| `R2_ACCOUNT_ID` | Cloudflare account ID | `abc123...` |
-| `R2_ACCESS_KEY_ID` | R2 access key | `...` |
-| `R2_SECRET_ACCESS_KEY` | R2 secret key | `...` |
-| `R2_BUCKET_NAME` | R2 bucket name | `matager-images` |
-| `SUPABASE_URL` | (Optional) Supabase URL | `https://xxx.supabase.co` |
-| `SUPABASE_ANON_KEY` | (Optional) Supabase anon key | `...` |
-
----
-
-## 🔑 Default Demo Credentials / بيانات الدخول الافتراضية
-
-| Portal | URL | Username / Email | Password |
-|---|---|---|---|
-| **Admin Dashboard** | `/dashboard` | — | `admin123` |
-| **Affiliate Portal** | `/affiliate` | `DEMO10` | `1234` |
-
-> ⚠️ Change these in production. Set `ADMIN_PASSWORD` env var and update affiliate seed data.
-
----
-
-## 📁 Project Structure / هيكل المشروع
-
-```
-src/            # Next.js app (pages, components, API routes)
-docs/           # Arabic PDF + HTML guides
-scripts/        # Setup / migration scripts
-wrangler.jsonc  # Cloudflare Workers + R2 config
-.env.example    # Environment template
-```
-
----
-
-## 📜 License / الترخيص
-
-This project is licensed under the [MIT License](LICENSE). Free to use, modify, and distribute.
-
-هذا المشروع مرخص بموجب [رخصة MIT](LICENSE). مجاني للاستخدام والتعديل والتوزيع.
+## 📘 ملفات الـ PDF المرفقة بالعربية
+1. **[دليل النشر الذاتي المجاني للعملاء (PDF)](docs/TagerWithDaly_Self_Host_Guide_AR.pdf)** — شرح مبسط خطوة بخطوة لنشر متجرك بنفسك مجاناً 100%.
+2. **[دليل الشرح والعرض التقديمي المفصل (PDF)](docs/TagerWithDaly_Presenter_Guide_AR.pdf)** — سكريبت شرح المنصة للجمهور + المقارنة التفصيلية + أهم 10 أسئلة وإجاباتها.
 
 ---
 
 <div align="center">
 
-**Built by Mo Daly — [https://iconicma.com](https://iconicma.com)**
+**Built by Mo Daly — [iconicma.com](https://iconicma.com)**
 
-[![Built by Mo Daly](https://img.shields.io/badge/Built_by-Mo_Daly-iconicma.com-111827?style=for-the-badge)](https://iconicma.com)
+[![Built by Mo Daly](https://img.shields.io/badge/Built_by-Mo_Daly_•_iconicma.com-111827?style=for-the-badge)](https://iconicma.com)
 
 </div>
