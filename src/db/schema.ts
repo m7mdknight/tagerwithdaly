@@ -120,6 +120,29 @@ export const affiliatePayouts = pgTable('affiliate_payouts', {
   status: text('status').default('paid'),
   createdAt: timestamp('created_at').defaultNow(),
 });
+export const socialAutomations = pgTable('social_automations', {
+  id: serial('id').primaryKey(),
+  name: text('name'),
+  platform: text('platform').default('both'),
+  triggerType: text('trigger_type').default('comment_to_dm'),
+  keywords: text('keywords'),
+  publicCommentReply: text('public_comment_reply'),
+  privateDmReply: text('private_dm_reply'),
+  linkedLandingSlug: text('linked_landing_slug'),
+  isActive: boolean('is_active').default(true),
+  hitsCount: integer('hits_count').default(0),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const suppliers = pgTable('suppliers', {
+  id: serial('id').primaryKey(),
+  name: text('name'),
+  phone: text('phone'),
+  productSupplied: text('product_supplied'),
+  totalPurchases: integer('total_purchases').default(0),
+  notes: text('notes'),
+  createdAt: timestamp('created_at').defaultNow(),
+});
 export const chatLeads = pgTable('chat_leads', {
   id: serial('id').primaryKey(),
   name: text('name'),
@@ -127,7 +150,6 @@ export const chatLeads = pgTable('chat_leads', {
   source: text('source').default('mini-manychat'),
   couponUnlocked: text('coupon_unlocked'),
   notes: text('notes'),
-  createdAt: timestamp('created_at').defaultNow(),
 });
 
 export const branches = pgTable('branches', {

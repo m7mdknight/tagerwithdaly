@@ -3,7 +3,7 @@ import { drizzle as drizzlePglite } from 'drizzle-orm/pglite';
 import { Pool } from 'pg';
 import { PGlite } from '@electric-sql/pglite';
 import * as schema from './schema';
-import { storeSettings, productConfig, inventoryItems, stockMovements, expenses, affiliates, affiliatePayouts, chatLeads, branches, categories, catalogProducts, landingPages } from './schema';
+import { storeSettings, productConfig, inventoryItems, stockMovements, expenses, affiliates, affiliatePayouts, chatLeads, branches, categories, catalogProducts, landingPages, socialAutomations, suppliers } from './schema';
 
 let _db: any = null;
 
@@ -196,8 +196,30 @@ const CREATE_TABLES = [
     views integer DEFAULT 0,
     created_at timestamp DEFAULT now()
   )`,
-];
 
+  `CREATE TABLE IF NOT EXISTS social_automations (
+    id serial PRIMARY KEY,
+    name text,
+    platform text DEFAULT 'both',
+    trigger_type text DEFAULT 'comment_to_dm',
+    keywords text,
+    public_comment_reply text,
+    private_dm_reply text,
+    linked_landing_slug text,
+    is_active boolean DEFAULT true,
+    hits_count integer DEFAULT 0,
+    created_at timestamp DEFAULT now()
+  )`,
+  `CREATE TABLE IF NOT EXISTS suppliers (
+    id serial PRIMARY KEY,
+    name text,
+    phone text,
+    product_supplied text,
+    total_purchases integer DEFAULT 0,
+    notes text,
+    created_at timestamp DEFAULT now()
+  )`,
+];
 export async function ensureInitialized() {
   const db = getDb();
   for (const sql of CREATE_TABLES) {
